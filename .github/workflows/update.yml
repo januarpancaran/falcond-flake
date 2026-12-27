@@ -14,7 +14,7 @@ jobs:
       - uses: cachix/install-nix-action@v32
       - name: Update falcond and flake.lock
         run: bash ./update.sh
-      - run: nix build -L
+      - run: nix build -L .#falcond .#falcond-gui
       - name: Set commit message
         id: msg
         run: |
