@@ -122,7 +122,7 @@ in
         "falcond/config.conf".text = render cfg.settings;
       }
       // lib.mapAttrs' (
-        id: profile: lib.nameValuePair "falcond/profiles/user/nix-${id}.conf" { text = render profile; }
+        id: profile: lib.nameValuePair "falcond/profiles/user/${id}.conf" { text = render profile; }
       ) cfg.profiles;
 
     # Members of this group can edit profiles in the GUI.
