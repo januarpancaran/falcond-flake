@@ -112,7 +112,11 @@ in
     ];
 
     # Schedulers are switched through scx_loader over D-Bus.
-    services.scx-loader.enable = lib.mkDefault true;
+    services.scx-loader = {
+      enable = lib.mkDefault true;
+      config.default_mode = lib.mkDefault "Auto";
+    };
+
     services.power-profiles-daemon.enable = lib.mkDefault (
       !config.services.tuned.enable && !config.services.tlp.enable
     );
