@@ -1,4 +1,14 @@
-{ lib, rustPlatform, pkg-config, wrapGAppsHook4, glib, gtk4, libadwaita, falcond, inputs }:
+{
+  lib,
+  rustPlatform,
+  pkg-config,
+  wrapGAppsHook4,
+  glib,
+  gtk4,
+  libadwaita,
+  falcond,
+  inputs,
+}:
 
 let
   src = inputs.falcond-gui;
@@ -11,8 +21,16 @@ rustPlatform.buildRustPackage {
   sourceRoot = "source/falcond-gui";
   cargoLock.lockFile = "${src}/falcond-gui/Cargo.lock";
 
-  nativeBuildInputs = [ pkg-config wrapGAppsHook4 glib ];
-  buildInputs = [ glib gtk4 libadwaita ];
+  nativeBuildInputs = [
+    pkg-config
+    wrapGAppsHook4
+    glib
+  ];
+  buildInputs = [
+    glib
+    gtk4
+    libadwaita
+  ];
 
   # Point upstream's FHS paths at ours.
   postPatch = ''

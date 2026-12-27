@@ -1,4 +1,10 @@
-{ lib, stdenv, runCommand, zig_0_16, inputs }:
+{
+  lib,
+  stdenv,
+  runCommand,
+  zig_0_16,
+  inputs,
+}:
 
 let
   # Version and dependency hashes are read from upstream, so updates need no edits here.
@@ -38,7 +44,8 @@ stdenv.mkDerivation {
 
   dontSetZigDefaultFlags = true;
   zigBuildFlags = [
-    "--system" "${zigDeps}"
+    "--system"
+    "${zigDeps}"
     "-Dcpu=baseline"
     "-Doptimize=ReleaseFast"
     "-Dprofiles-dir=${placeholder "out"}/share/falcond/profiles"
@@ -54,7 +61,10 @@ stdenv.mkDerivation {
   meta = {
     description = "Daemon that applies performance profiles while games run";
     homepage = "https://github.com/PikaOS-Linux/falcond";
-    license = with lib.licenses; [ mit lgpl21Plus ]; # LGPL: vendored basu
+    license = with lib.licenses; [
+      mit
+      lgpl21Plus
+    ]; # LGPL: vendored basu
     mainProgram = "falcond";
     platforms = [ "x86_64-linux" ];
   };

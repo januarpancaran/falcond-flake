@@ -1,5 +1,11 @@
 self:
-{ config, lib, options, pkgs, ... }:
+{
+  config,
+  lib,
+  options,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.services.falcond;
@@ -16,7 +22,13 @@ let
               builtins.toJSON value
             else if lib.isBool value then
               lib.boolToString value
-            else if lib.elem key [ "name" "start_script" "stop_script" ] then
+            else if
+              lib.elem key [
+                "name"
+                "start_script"
+                "stop_script"
+              ]
+            then
               builtins.toJSON value
             else
               toString value;
@@ -27,7 +39,12 @@ let
 
   valueType =
     with lib.types;
-    oneOf [ bool int str (listOf str) ];
+    oneOf [
+      bool
+      int
+      str
+      (listOf str)
+    ];
 
   userDir = "/etc/falcond/profiles/user";
 
@@ -96,8 +113,9 @@ in
 
     # Schedulers are switched through scx_loader over D-Bus.
     services.scx-loader.enable = lib.mkDefault true;
-    services.power-profiles-daemon.enable =
-      lib.mkDefault (!config.services.tuned.enable && !config.services.tlp.enable);
+    services.power-profiles-daemon.enable = lib.mkDefault (
+      !config.services.tuned.enable && !config.services.tlp.enable
+    );
 
     # TLP users get the same D-Bus interface from tlp-pd (not in older nixpkgs).
     services.tlp = lib.optionalAttrs (options.services.tlp ? pd) {
@@ -112,12 +130,7 @@ in
     # Members of this group can edit profiles in the GUI.
     users.groups.falcond = lib.mkIf cfg.gui.enable { };
     systemd.tmpfiles.rules = [
-      (
-        if cfg.gui.enable then
-          "d ${userDir} 2775 root falcond -"
-        else
-          "d ${userDir} 0755 root root -"
-      )
+      (if cfg.gui.enable then "d ${userDir} 2775 root falcond -" else "d ${userDir} 0755 root root -")
     ];
 
     systemd.services.falcond = {
@@ -132,7 +145,10 @@ in
       ];
       wants = [ "scx_loader.service" ];
       # sudo wrapper, plus env and whatever profile scripts call
-      path = [ "/run/wrappers" "/run/current-system/sw" ];
+      path = [
+        "/run/wrappers"
+        "/run/current-system/sw"
+      ];
       serviceConfig = {
         ExecStartPre = "${applyDeclared}";
         ExecStart = lib.getExe cfg.package;
