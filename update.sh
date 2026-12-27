@@ -4,7 +4,14 @@
 
 set -euo pipefail
 
-nix flake update
+before=$(sha256sum flake.lock)
+nix flake update falcond-src falcond-profiles falcond-gui
+if [ "$before" = "$(sha256sum flake.lock)" ]; then
+  echo "No upstream changes."
+  exit 0
+fi
+
+nix flake update nixpkgs
 
 src=$(nix flake archive --json | jq -r '.inputs["falcond-src"].path')
 zon="$src/falcond/build.zig.zon"
