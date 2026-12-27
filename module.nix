@@ -154,7 +154,6 @@ in
         "/run/current-system/sw"
       ];
       serviceConfig = {
-        ExecStartPre = "${applyDeclared}";
         ExecStart = lib.getExe cfg.package;
         Restart = "on-failure";
         StateDirectory = "falcond";
