@@ -14,6 +14,11 @@
       flake = false;
     };
 
+    falcond-gui = {
+      url = "git+https://git.pika-os.com/custom-gui-packages/falcond-gui";
+      flake = false;
+    };
+
     # Zig dependencies. update.sh keeps these in step with build.zig.zon.
     otter-conf = {
       url = "git+https://git.pika-os.com/otter-shell/otter-conf?ref=refs/tags/v0.11.25&rev=8cf5df2117daba9b3af87cdedf3f92aa24a5f40e";
@@ -38,11 +43,13 @@
     {
       packages = forAllSystems (pkgs: rec {
         falcond = pkgs.callPackage ./package.nix { inherit inputs; };
+        falcond-gui = pkgs.callPackage ./gui.nix { inherit inputs falcond; };
         default = falcond;
       });
 
       overlays.default = final: _prev: {
         falcond = final.callPackage ./package.nix { inherit inputs; };
+        falcond-gui = final.callPackage ./gui.nix { inherit inputs; };
       };
 
       nixosModules.default = import ./module.nix self;

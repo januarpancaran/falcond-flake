@@ -3,6 +3,47 @@ self:
 
 let
   cfg = config.services.falcond;
+
+  # falcond's config syntax: bare words for enums, quotes for free text.
+  render =
+    attrs:
+    lib.concatStrings (
+      lib.mapAttrsToList (
+        key: value:
+        let
+          text =
+            if lib.isList value then
+              builtins.toJSON value
+            else if lib.isBool value then
+              lib.boolToString value
+            else if lib.elem key [ "name" "start_script" "stop_script" ] then
+              builtins.toJSON value
+            else
+              toString value;
+        in
+        "${key} = ${text}\n"
+      ) attrs
+    );
+
+  valueType =
+    with lib.types;
+    oneOf [ bool int str (listOf str) ];
+
+  userDir = "/etc/falcond/profiles/user";
+
+  # Real files, not symlinks, rewritten on every start.
+  applyDeclared = pkgs.writeShellScript "falcond-apply-config" ''
+    mkdir -p ${userDir}
+    rm -f ${userDir}/nix-*.conf
+    ${lib.optionalString (cfg.settings != null) ''
+      install -m644 ${pkgs.writeText "falcond.conf" (render cfg.settings)} /etc/falcond/config.conf
+    ''}
+    ${lib.concatStrings (
+      lib.mapAttrsToList (id: profile: ''
+        install -m644 ${pkgs.writeText "profile.conf" (render profile)} ${lib.escapeShellArg "${userDir}/nix-${id}.conf"}
+      '') cfg.profiles
+    )}
+  '';
 in
 {
   options.services.falcond = {
@@ -14,6 +55,31 @@ in
       defaultText = lib.literalExpression "falcond from this flake";
       description = "falcond package to use.";
     };
+
+    settings = lib.mkOption {
+      type = lib.types.nullOr (lib.types.attrsOf valueType);
+      default = null;
+      example = {
+        enable_performance_mode = true;
+        scx_sched = "none";
+        vcache_mode = "none";
+      };
+      description = "Contents of config.conf. null leaves the file to falcond and the GUI.";
+    };
+
+    profiles = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.attrsOf valueType);
+      default = { };
+      example = {
+        factorio = {
+          name = "factorio";
+          performance_mode = false;
+        };
+      };
+      description = "User profiles. Each needs a name; other keys override the shipped profile.";
+    };
+
+    gui.enable = lib.mkEnableOption "falcond-gui";
   };
 
   config = lib.mkIf cfg.enable {
@@ -38,9 +104,21 @@ in
       pd.enable = lib.mkDefault config.services.tlp.enable;
     };
 
-    environment.systemPackages = [ cfg.package ];
+    environment.systemPackages = [
+      cfg.package
+    ]
+    ++ lib.optional cfg.gui.enable self.packages.${pkgs.stdenv.hostPlatform.system}.falcond-gui;
 
-    systemd.tmpfiles.rules = [ "d /etc/falcond/profiles/user 0755 root root -" ];
+    # Members of this group can edit profiles in the GUI.
+    users.groups.falcond = lib.mkIf cfg.gui.enable { };
+    systemd.tmpfiles.rules = [
+      (
+        if cfg.gui.enable then
+          "d ${userDir} 2775 root falcond -"
+        else
+          "d ${userDir} 0755 root root -"
+      )
+    ];
 
     systemd.services.falcond = {
       description = "Falcon Daemon Service";
@@ -56,6 +134,7 @@ in
       # sudo wrapper, plus env and whatever profile scripts call
       path = [ "/run/wrappers" "/run/current-system/sw" ];
       serviceConfig = {
+        ExecStartPre = "${applyDeclared}";
         ExecStart = lib.getExe cfg.package;
         Restart = "on-failure";
         StateDirectory = "falcond";

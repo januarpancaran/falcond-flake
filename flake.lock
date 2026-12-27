@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "falcond-gui": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794832871,
+        "narHash": "sha256-V4x3ntWNZdEUd31MD/1qk5xy4d8TwliJLUzT8m2ynT8=",
+        "ref": "refs/heads/main",
+        "rev": "dcd7e1b8a6d1e239a0efd8091c4daf4026f406af",
+        "revCount": 63,
+        "type": "git",
+        "url": "https://git.pika-os.com/custom-gui-packages/falcond-gui"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.pika-os.com/custom-gui-packages/falcond-gui"
+      }
+    },
     "falcond-profiles": {
       "flake": false,
       "locked": {
@@ -101,6 +117,7 @@
     },
     "root": {
       "inputs": {
+        "falcond-gui": "falcond-gui",
         "falcond-profiles": "falcond-profiles",
         "falcond-src": "falcond-src",
         "nixpkgs": "nixpkgs",

@@ -42,6 +42,30 @@ The package is also available as `overlays.default`.
 Custom profiles go in `/etc/falcond/profiles/user`. The config file is
 `/etc/falcond/config.conf`.
 
+## Declarative config and GUI
+
+```nix
+services.falcond = {
+  enable = true;
+  gui.enable = true;
+  settings = {
+    enable_performance_mode = true;
+    scx_sched = "none";
+    vcache_mode = "none";
+  };
+  profiles.factorio = {
+    name = "factorio";
+    performance_mode = false;
+  };
+};
+
+users.users.<you>.extraGroups = [ "falcond" ];
+```
+
+Declared files are rewritten whenever the service starts, so GUI changes to them
+do not persist. Only add trusted users to the `falcond` group: profiles can run
+scripts.
+
 ## Updating
 
 A GitHub workflow checks for upstream changes daily.
