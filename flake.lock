@@ -1,0 +1,115 @@
+{
+  "nodes": {
+    "falcond-profiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1783540744,
+        "narHash": "sha256-K9l8if+Z/6bh/6t8f1fQKrb0IjdW7s1JNb24BDhBrCA=",
+        "owner": "PikaOS-Linux",
+        "repo": "falcond-profiles",
+        "rev": "2c521cbe01a3fb092ef3ddf61b111a600ef9f673",
+        "type": "github"
+      },
+      "original": {
+        "owner": "PikaOS-Linux",
+        "repo": "falcond-profiles",
+        "type": "github"
+      }
+    },
+    "falcond-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785861881,
+        "narHash": "sha256-3MrcecZm8p0QT704SOLJVoyOs5jis/B8aq0ldiuA7xI=",
+        "owner": "PikaOS-Linux",
+        "repo": "falcond",
+        "rev": "98f92fb093fecc7cfa9d728fd015b1ef2942ac37",
+        "type": "github"
+      },
+      "original": {
+        "owner": "PikaOS-Linux",
+        "repo": "falcond",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ=",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1152056.08188e722768/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "otter-conf": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782409110,
+        "narHash": "sha256-mUNOaNHWX14QmDWQJyS1XWziagVFyg009RXyixBhEgU=",
+        "ref": "refs/tags/v0.11.25",
+        "rev": "8cf5df2117daba9b3af87cdedf3f92aa24a5f40e",
+        "revCount": 224,
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-conf"
+      },
+      "original": {
+        "ref": "refs/tags/v0.11.25",
+        "rev": "8cf5df2117daba9b3af87cdedf3f92aa24a5f40e",
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-conf"
+      }
+    },
+    "otter-desktop": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782409117,
+        "narHash": "sha256-Q+OlN86QU+R9p3iCTPcvLBG1XYgS6lQd/RnNfK9BYwo=",
+        "ref": "refs/tags/v0.11.25",
+        "rev": "c018c37f32873eb93603a93450e101064de1ded6",
+        "revCount": 253,
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-desktop"
+      },
+      "original": {
+        "ref": "refs/tags/v0.11.25",
+        "rev": "c018c37f32873eb93603a93450e101064de1ded6",
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-desktop"
+      }
+    },
+    "otter-utils": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782409108,
+        "narHash": "sha256-urzk9qHeFdJ+Uv2267qBWxDey0n2c4wbW2aGN0tWtWQ=",
+        "ref": "refs/tags/v0.11.25",
+        "rev": "de2219f05c41a180bce304cf377a2983c303e870",
+        "revCount": 63,
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-utils"
+      },
+      "original": {
+        "ref": "refs/tags/v0.11.25",
+        "rev": "de2219f05c41a180bce304cf377a2983c303e870",
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-utils"
+      }
+    },
+    "root": {
+      "inputs": {
+        "falcond-profiles": "falcond-profiles",
+        "falcond-src": "falcond-src",
+        "nixpkgs": "nixpkgs",
+        "otter-conf": "otter-conf",
+        "otter-desktop": "otter-desktop",
+        "otter-utils": "otter-utils"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
