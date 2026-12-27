@@ -47,20 +47,6 @@ let
     ];
 
   userDir = "/etc/falcond/profiles/user";
-
-  # Real files, not symlinks, rewritten on every start.
-  applyDeclared = pkgs.writeShellScript "falcond-apply-config" ''
-    mkdir -p ${userDir}
-    rm -f ${userDir}/nix-*.conf
-    ${lib.optionalString (cfg.settings != null) ''
-      install -m644 ${pkgs.writeText "falcond.conf" (render cfg.settings)} /etc/falcond/config.conf
-    ''}
-    ${lib.concatStrings (
-      lib.mapAttrsToList (id: profile: ''
-        install -m644 ${pkgs.writeText "profile.conf" (render profile)} ${lib.escapeShellArg "${userDir}/nix-${id}.conf"}
-      '') cfg.profiles
-    )}
-  '';
 in
 {
   options.services.falcond = {
@@ -131,6 +117,14 @@ in
     ]
     ++ lib.optional cfg.gui.enable self.packages.${pkgs.stdenv.hostPlatform.system}.falcond-gui;
 
+    environment.etc =
+      lib.optionalAttrs (cfg.settings != null) {
+        "falcond/config.conf".text = render cfg.settings;
+      }
+      // lib.mapAttrs' (
+        id: profile: lib.nameValuePair "falcond/profiles/user/nix-${id}.conf" { text = render profile; }
+      ) cfg.profiles;
+
     # Members of this group can edit profiles in the GUI.
     users.groups.falcond = lib.mkIf cfg.gui.enable { };
     systemd.tmpfiles.rules = [
@@ -140,6 +134,12 @@ in
     systemd.services.falcond = {
       description = "Falcon Daemon Service";
       wantedBy = [ "graphical.target" ];
+      restartTriggers = [
+        (builtins.toJSON [
+          cfg.settings
+          cfg.profiles
+        ])
+      ];
       after = [
         "multi-user.target"
         "dbus.service"
