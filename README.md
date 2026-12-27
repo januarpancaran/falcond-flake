@@ -73,7 +73,7 @@ A GitHub workflow checks for upstream changes daily.
 To update manually:
 
 1. Update the inputs: `./update.sh`
-2. Test the build: `nix build -L`
+2. Test the build: `nix build -L .#falcond .#falcond-gui`
 3. Commit and push:
    `git commit -am "chore(deps): update falcond" && git push`
 
