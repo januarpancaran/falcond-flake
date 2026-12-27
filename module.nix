@@ -146,6 +146,7 @@ in
         "scx_loader.service"
         "power-profiles-daemon.service"
         "tlp-pd.service"
+        "tuned-ppd.service"
       ];
       wants = [ "scx_loader.service" ];
       # sudo wrapper, plus env and whatever profile scripts call
