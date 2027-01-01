@@ -19,11 +19,11 @@
     "falcond-profiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1798549944,
-        "narHash": "sha256-27K3QINqKeX3Qb534U6i3Zt7csuKz1drSJ5TEpNE4nk=",
+        "lastModified": 1798746499,
+        "narHash": "sha256-/HZ+vdpxO98cWFZOD9Yhcr3DW16Nqe7ZSfSKiFFJC5g=",
         "owner": "PikaOS-Linux",
         "repo": "falcond-profiles",
-        "rev": "3651054a59e95c9c90017411e3c1a80d271aeae5",
+        "rev": "7170ff3e6cb9b2b32c3f1d8b0ef8a46f294de3cf",
         "type": "github"
       },
       "original": {
@@ -35,11 +35,11 @@
     "falcond-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1785861881,
-        "narHash": "sha256-3MrcecZm8p0QT704SOLJVoyOs5jis/B8aq0ldiuA7xI=",
+        "lastModified": 1798750231,
+        "narHash": "sha256-EXYJG6lL7Aui3EdQKCWz9knKvZAxG6BtCl7rQKMNqiA=",
         "owner": "PikaOS-Linux",
         "repo": "falcond",
-        "rev": "98f92fb093fecc7cfa9d728fd015b1ef2942ac37",
+        "rev": "00eb2f42cd357e915aa510caf23f80d5fe737758",
         "type": "github"
       },
       "original": {
