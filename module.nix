@@ -158,6 +158,7 @@ in
         ExecStart = lib.getExe cfg.package;
         Restart = "on-failure";
         StateDirectory = "falcond";
+        RuntimeDirectory = "falcond";
       };
     };
   };
